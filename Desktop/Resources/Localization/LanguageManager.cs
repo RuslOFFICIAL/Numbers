@@ -1,4 +1,4 @@
-﻿// Thanks to @zxjljgugvj for giving an idea for this!
+﻿// Thanks to @ie550vxs for giving an idea for this!
 
 using System.Globalization;
 using System.Runtime.CompilerServices;
