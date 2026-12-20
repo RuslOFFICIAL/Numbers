@@ -5,6 +5,8 @@ All notable changes to **Numbers** are listed here, newest first.
 Each version's date is the date of its last commit.
 
 ## [Unreleased]
+
+### Added
 - `CONTRIBUTORS.md`.
 
 ## [7.0.0] - 2026-12-20
