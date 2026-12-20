@@ -20,6 +20,8 @@ set "DestinationDirectory=%~dp0..\Releases"
 set "FileDirectoryAndroid=%SourceDirectory%\bin\Release\net10.0-android\publish"
 set "CsprojPath=%SourceDirectory%\Numbers_Mobile.csproj"
 
+if not exist "%DestinationDirectory%" mkdir "%DestinationDirectory%"
+
 for /f "usebackq tokens=1,2 delims==" %%a in ("%AndroidSignatureInfoPath%") do set "%%a=%%~b"
 
 REM Removing other APK files.
@@ -52,11 +54,8 @@ REM Variables.
 for /f "tokens=*" %%i in ('powershell -Command "(Select-Xml -Path '%CsprojPath%' -XPath '//ApplicationDisplayVersion').Node.InnerText"') do (
 	set "AppVersion=%%i"
 )
-for /f "tokens=*" %%i in ('powershell -Command "(Select-Xml -Path '%CsprojPath%' -XPath '//PlatformRelease').Node.InnerText"') do (
-	set "PlatformString=%%i"
-)
 
-set "PlatformString=%PlatformString: =%"
+set "PlatformString=Mobile-Android"
 set "AppVersion=%AppVersion: =%"
 if "!AppVersion!"=="" set "AppVersion=Unknown"
 if "!PlatformString!"=="" set "PlatformString=Mobile-Unknown"

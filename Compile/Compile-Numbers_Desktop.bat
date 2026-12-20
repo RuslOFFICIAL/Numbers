@@ -8,6 +8,8 @@ set "DestinationDirectory=%~dp0..\Releases"
 set "FileDirectoryWindows=%SourceDirectory%\bin\Release\net10.0\win-x64\publish"
 set "FileDirectoryLinux=%SourceDirectory%\bin\Release\net10.0\linux-x64\publish"
 
+if not exist "%DestinationDirectory%" mkdir "%DestinationDirectory%"
+
 REM Removing other EXE files.
 echo Deleting old EXE files...
 for %%f in ("%DestinationDirectory%\Numbers_*_Desktop-*") do (
