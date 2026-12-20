@@ -1,6 +1,6 @@
 #!/bin/bash
 [ -n "${BASH_VERSION}" ] && set +H
-cd "$(dirname "$0")" || exit
+cd "$(dirname "${0}")" || exit
 set -euo pipefail
 
 # Reads KEY="value" lines (comments with #) into shell variables WITHOUT executing them.
@@ -71,4 +71,5 @@ echo "Copied."
 
 # End.
 echo -e "\nDone!"
-read -r -s -p "Press [Enter] to continue..." && exit 0
+if [[ -t 0 && -z "${NO_PAUSE:-}" ]]; then read -r -s -p "Press [Enter] to continue..."; fi
+exit 0
