@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Numbers are listed here, newest first.
+All notable changes to **Numbers** are listed here, newest first.
 
 Each version's date is the date of its last commit.
 
@@ -15,6 +15,7 @@ Each version's date is the date of its last commit.
 - Replaced `zxjljgugvj` attribution with `ie550vxs` in `LanguageManager.cs` and removed `you` phrasing in scripts and documentation.
 - `.bat` scripts to `.sh`.
 - Tabs to spaces in files.
+- ASCII `.png` in mobile.
 
 ### Fixed
 - Desktop: endless loop when the input stream ends; literal `\n` in the file-system error; broken `\n` in Windows paths; files saved to the current folder on Linux when `TEMP` is unset.
