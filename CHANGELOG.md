@@ -4,7 +4,7 @@ All notable changes to Numbers are listed here, newest first.
 
 Each version's date is the date of its last commit.
 
-## [7.0.0] - 2026-XX-XX
+## [7.0.0] - 2026-12-XX
 
 ### Added
 - `CHANGELOG.md`, `SECURITY.md` and `.gitattributes`.
