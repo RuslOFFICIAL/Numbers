@@ -184,7 +184,7 @@
     <value>File entry...</value>
   </data>
   <data name="VersionPrompt" xml:space="preserve">
-    <value>{menuASCII}\nVersion {version}</value>
+    <value>Version {version}</value>
   </data>
   <data name="WrongNumberPrompt" xml:space="preserve">
     <value>The number is not suitable (must be in the range of 1 to {maxNumber:N0}). Try again.</value>
@@ -194,5 +194,20 @@
   </data>
   <data name="ExitPrompt" xml:space="preserve">
     <value>\nExiting the program...</value>
+  </data>
+  <data name="YesPrompt" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="NoPrompt" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="SaveFilePrompt" xml:space="preserve">
+    <value>Save file?</value>
+  </data>
+  <data name="ErrorAccessPrompt" xml:space="preserve">
+    <value>Try giving Numbers permission to access all files.</value>
+  </data>
+  <data name="ErrorPermissionPrompt" xml:space="preserve">
+    <value>Error: Permission to write to storage was denied.</value>
   </data>
 </root>

@@ -4,14 +4,21 @@ All notable changes to Numbers are listed here, newest first.
 
 Each version's date is the date of its last commit.
 
-## [Unreleased]
+## [7.0.0] - 2026-12-XX
 
 ### Added
 - `CHANGELOG.md`, `SECURITY.md` and `.gitattributes`.
 
 ### Changed
+- Moved shared logic of Desktop and Mobile to `Core/` (`NumbersEngine`, `TerminalSession`, `AppText`, shared localization). Platform code only implements `IPlatform`.
 - Updated `.gitignore`.
 - Replaced `zxjljgugvj` attribution with `ie550vxs` in `LanguageManager.cs` and removed `you` phrasing in scripts and documentation.
+- `.bat` scripts to `.sh`.
+
+### Fixed
+- Desktop: endless loop when the input stream ends; literal `\n` in the file-system error; broken `\n` in Windows paths; files saved to the current folder on Linux when `TEMP` is unset.
+- Mobile: swapped Spanish and Ukrainian `ErrorPermissionPrompt`; input stuck disabled after an error; `exit` not stopping the flow; clipped input field on narrow screens; "All files access" on Android 11+.
+- Build: stale `net9.0-android` conditions, APK name detection, missing `Releases` folder.
 
 ## [6.5.0] - 2026-10-31
 
