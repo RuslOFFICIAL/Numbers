@@ -5,11 +5,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Numbers_Mobile"
     Shell.FlyoutBehavior="Disabled"
-    Title="Numbers_Android">
+    Title="Numbers">
 
     <ShellContent
         Title="Numbers"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="MainPage"/>
 
 </Shell>
