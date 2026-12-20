@@ -38,35 +38,16 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<AssemblyMetadata Include="ApplicationDisplayVersion" Value="$(ApplicationDisplayVersion)" />
+		<AssemblyMetadata Include="AppVersion" Value="$(ApplicationDisplayVersion)" />
 		<AssemblyMetadata Include="VersionOnly" Value="$(VersionOnly)" />
 		<AssemblyMetadata Include="PlatformString" Value="$(PlatformString)" />
 	</ItemGroup>
 	
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0-android|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|AnyCPU'">
 		<AndroidPackageFormat>apk</AndroidPackageFormat>
 		<PlatformRelease>Mobile-Android</PlatformRelease>
 		<DebugSymbols>True</DebugSymbols>
 	</PropertyGroup>
-
-	
-	
-	<ItemGroup>
-		<EmbeddedResource Update="Resources\Localization\Strings.es.resx">
-		  <CustomToolNamespace>Numbers_Mobile.Resources</CustomToolNamespace>
-		  <Generator></Generator>
-		</EmbeddedResource>
-		<EmbeddedResource Update="Resources\Localization\Strings.resx">
-			<SubType>Designer</SubType>
-			<Generator>PublicResXFileCodeGenerator</Generator>
-			<CustomToolNamespace>Numbers_Mobile.Resources</CustomToolNamespace>
-			<LastGenOutput>Strings.Designer.cs</LastGenOutput>
-		</EmbeddedResource>
-		<EmbeddedResource Update="Resources\Localization\Strings.uk.resx">
-			<Generator></Generator>
-			<CustomToolNamespace>Numbers_Android.Resources</CustomToolNamespace>
-		</EmbeddedResource>
-	</ItemGroup>
 		
 	
 	<PropertyGroup>
@@ -75,7 +56,6 @@
 		<CheckEolTargetFramework>false</CheckEolTargetFramework>
 		<LangVersion>13.0</LangVersion>
 		<SelfContained>true</SelfContained>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
 		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
 		<!-- <TargetFrameworks>$(TargetFrameworks);net8.0-tizen</TargetFrameworks> -->
 
@@ -94,7 +74,7 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-android|AnyCPU'">
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
 	  <EmbedAssembliesIntoApk>True</EmbedAssembliesIntoApk>
 	</PropertyGroup>
 
@@ -117,16 +97,11 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.0" />
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Resources\Localization\Strings.Designer.cs">
-	    <DesignTime>True</DesignTime>
-	    <AutoGen>True</AutoGen>
-	    <DependentUpon>Strings.resx</DependentUpon>
-	  </Compile>
+		<ProjectReference Include="..\Core\Numbers_Core.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -35,27 +35,7 @@
     </ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Resources\Localization\Strings.Designer.cs">
-	    <DesignTime>True</DesignTime>
-	    <AutoGen>True</AutoGen>
-	    <DependentUpon>Strings.resx</DependentUpon>
-	  </Compile>
-	</ItemGroup>
-
-	<ItemGroup>
-	  <EmbeddedResource Update="Resources\Localization\Strings.es.resx">
-	    <Generator></Generator>
-	    <CustomToolNamespace>Numbers_Desktop.Resources</CustomToolNamespace>
-	  </EmbeddedResource>
-	  <EmbeddedResource Update="Resources\Localization\Strings.uk.resx">
-	    <Generator></Generator>
-	    <CustomToolNamespace>Numbers_Desktop.Resources</CustomToolNamespace>
-	  </EmbeddedResource>
-	  <EmbeddedResource Update="Resources\Localization\Strings.resx">
-	    <Generator>ResXFileCodeGenerator</Generator>
-	    <LastGenOutput>Strings.Designer.cs</LastGenOutput>
-	    <CustomToolNamespace>Numbers_Desktop.Resources</CustomToolNamespace>
-	  </EmbeddedResource>
+		<ProjectReference Include="..\Core\Numbers_Core.csproj" />
 	</ItemGroup>
 
 </Project>
