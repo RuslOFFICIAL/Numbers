@@ -8,10 +8,12 @@ Each version's date is the date of its last commit.
 
 ### Added
 - `CHANGELOG.md`, `SECURITY.md` and `.gitattributes`.
+- `core/` directory.
 
 ### Changed
 - Updated `.gitignore`.
 - Replaced `zxjljgugvj` attribution with `ie550vxs` in `LanguageManager.cs` and removed `you` phrasing in scripts and documentation.
+- `.bat` scripts to `.sh`.
 
 ## [6.5.0] - 2026-10-31
 
