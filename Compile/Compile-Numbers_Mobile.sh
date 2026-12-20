@@ -7,66 +7,68 @@ set -euo pipefail
 # Everything after the first "=" is the value, so passwords may contain "=", "$", spaces, etc.
 read_conf() {
 	local line key value
-	while IFS= read -r line || [[ -n "$line" ]]; do
+	while IFS= read -r line || [[ -n "${line}" ]]; do
 		line="${line%$'\r'}"
-		[[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
+		[[ "${line}" =~ ^[[:space:]]*(#|$) ]] && continue
 		key="${line%%=*}"; value="${line#*=}"
 		key="${key//[[:space:]]/}"
-		[[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
-		if [[ "$value" =~ ^\"(.*)\"$ ]]; then value="${BASH_REMATCH[1]}"; fi
-		printf -v "$key" '%s' "$value"
-	done < "$1"
+		[[ "${key}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+		if [[ "${value}" =~ ^\"(.*)\"$ ]]; then value="${BASH_REMATCH[1]}"; fi
+		printf -v "${key}" '%s' "${value}"
+	done < "${1}"
 }
 
 # .conf files.
-ConfigPath="$PWD/Mobile-Signature_Info.conf"
-if [[ ! -f "$ConfigPath" ]]; then
+ConfigPath="${PWD}/Mobile-Signature_Info.conf"
+if [[ ! -f "${ConfigPath}" ]]; then
 	echo "Error: Mobile-Signature_Info.conf not found!"
 	echo "Check if there is that file or follow the instruction in Mobile-Signature_Info.conf.example!"
 	exit 1
 fi
-read_conf "$ConfigPath"
+read_conf "${ConfigPath}"
 [[ -f "${AndroidSignatureInfoPath:-}" ]] || { echo "Error: AndroidSignatureInfoPath file not found!"; exit 1; }
 [[ -f "${AndroidKeystorePath:-}" ]] || { echo "Error: AndroidKeystorePath file not found!"; exit 1; }
-read_conf "$AndroidSignatureInfoPath"
+read_conf "${AndroidSignatureInfoPath}"
 
 # Variables.
-SourceDirectory="$PWD/../Mobile"
-DestinationDirectory="$PWD/../Releases"
-FileDirectoryAndroid="$SourceDirectory/bin/Release/net10.0-android/publish"
-CsprojPath="$SourceDirectory/Numbers_Mobile.csproj"
+SourceDirectory="${PWD}/../Mobile"
+DestinationDirectory="${PWD}/../Releases"
+FileDirectoryAndroid="${SourceDirectory}/bin/Release/net10.0-android/publish"
+CsprojPath="${SourceDirectory}/Numbers_Mobile.csproj"
 
-mkdir -p "$DestinationDirectory"
+mkdir -p "${DestinationDirectory}"
 shopt -s nullglob
 
 # Removing old APK files.
 echo "Deleting old APK files..."
-for f in "$DestinationDirectory"/Numbers_*_Mobile-Android.apk "$FileDirectoryAndroid"/*.apk; do
-	echo "Removing file: \"$(basename "$f")\"..."
-	rm -f "$f"
+for f in "${DestinationDirectory}"/Numbers_*_Mobile-Android.apk "${FileDirectoryAndroid}"/*.apk; do
+	echo "Removing file: \"$(basename "${f}")\"..."
+	rm -f "${f}"
 done
 echo
 
-cd "$SourceDirectory"
+cd "${SourceDirectory}"
 
 # Run the publish command.
 echo "Compiling Android APK..."
 dotnet publish -f net10.0-android -c Release -p:AndroidPackageFormat=apk \
-	-p:AndroidSigningKeyStore="$AndroidKeystorePath" \
-	-p:AndroidSigningKeyAlias="$AndroidKeyAlias" \
-	-p:AndroidSigningKeyPass="$AndroidKeypass" \
-	-p:AndroidSigningStorePass="$AndroidStorepass"
-echo; echo "Build complete."
+	-p:AndroidSigningKeyStore="${AndroidKeystorePath}" \
+	-p:AndroidSigningKeyAlias="${AndroidKeyAlias}" \
+	-p:AndroidSigningKeyPass="${AndroidKeypass}" \
+	-p:AndroidSigningStorePass="${AndroidStorepass}"
+echo -e "\nBuild complete."
 
 # Copy.
-echo; echo "Copying files..."
-AppVersion="$(sed -n 's:.*<ApplicationDisplayVersion>\(.*\)</ApplicationDisplayVersion>.*:\1:p' "$CsprojPath" | head -n 1 | tr -d '[:space:]')"
+echo -e "\nCopying files..."
+AppVersion="$(sed -n 's:.*<ApplicationDisplayVersion>\(.*\)</ApplicationDisplayVersion>.*:\1:p' "${CsprojPath}" | head -n 1 | tr -d '[:space:]')"
 AppVersion="${AppVersion:-Unknown}"
 PlatformString="Mobile-Android"
 
-for f in "$FileDirectoryAndroid"/*-Signed.apk; do
-	cp "$f" "$DestinationDirectory/Numbers_${AppVersion}_${PlatformString}.apk"
+for f in "${FileDirectoryAndroid}"/*-Signed.apk; do
+	cp "${f}" "${DestinationDirectory}/Numbers_${AppVersion}_${PlatformString}.apk"
 done
 echo "Copied."
 
-echo; echo "Done!"
+# End.
+echo -e "\nDone!"
+read -r -s -p "Press [Enter] to continue..." && exit 0
