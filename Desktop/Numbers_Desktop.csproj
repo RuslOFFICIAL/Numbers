@@ -16,7 +16,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
 	    <LangVersion>13.0</LangVersion>
         <Nullable>enable</Nullable>
-        <ApplicationIcon>Numbers_logo.ico</ApplicationIcon>
+        <ApplicationIcon>Resources/Images/Numbers_logo.ico</ApplicationIcon>
 		<PlatformString>Desktop</PlatformString>
 		
 		<Product>Numbers</Product>
@@ -28,14 +28,14 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-        <Content Include="Numbers_logo.ico" />
+        <Content Include="Resources/Images/Numbers_logo.ico" />
 		<AssemblyMetadata Include="AppVersion" Value="$(AppVersion)" />
 		<AssemblyMetadata Include="VersionOnly" Value="$(VersionOnly)" />
 		<AssemblyMetadata Include="PlatformString" Value="$(PlatformString)" />
     </ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Core\Numbers_Core.csproj" />
+		<ProjectReference Include="../Core/Numbers_Core.csproj" />
 	</ItemGroup>
 
 </Project>

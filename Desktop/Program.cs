@@ -12,7 +12,7 @@ TerminalSession session = new(new ConsolePlatform());
 session.Start();
 while (!session.IsExited)
 {
-    await session.HandleInputAsync(Console.ReadLine());
+	await session.HandleInputAsync(Console.ReadLine());
 }
 
 // All ASCII arts are from https://patorjk.com/software/taag/#p=display&f=Graffiti&t=N+u+m+b+e+r+s&x=none&v=4&h=4&w=80&we=false

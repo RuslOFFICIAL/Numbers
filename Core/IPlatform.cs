@@ -7,18 +7,18 @@ public sealed record SaveOffer(string SizeText, string DirectoryText, string Cho
 
 public interface IPlatform
 {
-    Assembly AppAssembly { get; }
-    string FilePrefix { get; }
-    string SaveDirectory { get; }
-    int SeparatorWidth { get; }
+	Assembly AppAssembly { get; }
+	string FilePrefix { get; }
+	string SaveDirectory { get; }
+	int SeparatorWidth { get; }
 
-    void Write(string text);
-    void WriteLine(string text = "");
-    void Prompt(string text);          // Desktop: Write, Android: WriteLine.
+	void Write(string text);
+	void WriteLine(string text = "");
+	void Prompt(string text); // Desktop: Write, Android: WriteLine.
 
-    Task<SaveChoice> AskSaveAsync(SaveOffer offer);
+	Task<SaveChoice> AskSaveAsync(SaveOffer offer);
 
-    void SetInputEnabled(bool enabled) { }
-    Task<bool> EnsureWriteAccessAsync() => Task.FromResult(true);
-    void Exit() { }
+	void SetInputEnabled(bool enabled) { }
+	Task<bool> EnsureWriteAccessAsync() => Task.FromResult(true);
+	void Exit() { }
 }
