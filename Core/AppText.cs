@@ -36,8 +36,8 @@ public static class AppText
 		string version = Meta("AppVersion") ?? "Unknown";
 		string suffix = Meta("VersionOnly") switch
 		{
-			"0" => $"-{Meta("PlatformString") ?? "Unknown"}",
-			"1" => "",
+			"1" => $"-{Meta("PlatformString") ?? "Unknown"}",
+			"0" => "",
 			_ => "-Unknown"
 		};
 		return version + suffix;
