@@ -9,6 +9,9 @@ Each version's date is the date of its last commit.
 ### Added
 - `CONTRIBUTORS.md`.
 
+### Changed
+- `#!/bin/bash` to `#!/usr/bin/env bash` in `.sh` scripts.
+
 ## [7.0.0] - 2026-12-20
 
 ### Added

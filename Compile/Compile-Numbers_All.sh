@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 [ -n "${BASH_VERSION}" ] && set +H
 cd "$(dirname "${0}")" || exit
 
