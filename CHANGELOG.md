@@ -4,6 +4,8 @@ All notable changes to **Numbers** are listed here, newest first.
 
 Each version's date is the date of its last commit.
 
+## [Unreleased]
+
 ## [7.0.1] - 2026-12-21
 
 ### Added
