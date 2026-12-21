@@ -64,9 +64,9 @@ AppVersion="$(sed -n 's:.*<ApplicationDisplayVersion>\(.*\)</ApplicationDisplayV
 AppVersion="${AppVersion:-Unknown}"
 PlatformString="Mobile-Android"
 
-for f in "${FileDirectoryAndroid}"/*-Signed.apk; do
-	cp "${f}" "${DestinationDirectory}/Numbers_${AppVersion}_${PlatformString}.apk"
-done
+apks=("${FileDirectoryAndroid}"/*-Signed.apk)
+(( ${#apks[@]} )) || { echo "Error: signed APK not found!"; exit 1; }
+cp "${apks[0]}" "${DestinationDirectory}/Numbers_${AppVersion}_${PlatformString}.apk"
 echo "Copied."
 
 # End.

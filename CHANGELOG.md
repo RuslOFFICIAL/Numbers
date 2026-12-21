@@ -4,13 +4,16 @@ All notable changes to **Numbers** are listed here, newest first.
 
 Each version's date is the date of its last commit.
 
-## [Unreleased]
+## [7.0.1] - 2026-12-21
 
 ### Added
 - `CONTRIBUTORS.md`.
 
 ### Changed
 - `#!/bin/bash` to `#!/usr/bin/env bash` in `.sh` scripts.
+
+### Fixed
+- Bugs.
 
 ## [7.0.0] - 2026-12-20
 

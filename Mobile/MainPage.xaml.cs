@@ -12,7 +12,6 @@ namespace Numbers_Mobile
 		public MainPage()
 		{
 			InitializeComponent();
-			TerminalInput.Placeholder = Strings.EnterNumberAgainPrompt;
 
 			_session = new TerminalSession(this);
 			_session.Start();
@@ -40,7 +39,8 @@ namespace Numbers_Mobile
 			get
 			{
 				var display = DeviceDisplay.Current.MainDisplayInfo;
-				return (int)((display.Width / display.Density - 20) / 5.0);
+				const double charWidthDp = 14 * 0.6; // Label FontSize (Styles.xaml) * monospace advance.
+				return Math.Max(1, (int)((display.Width / display.Density - 20) / charWidthDp) - 1);
 			}
 		}
 

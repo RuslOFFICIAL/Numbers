@@ -144,9 +144,6 @@
   <data name="GenerationAndOutputPrompt" xml:space="preserve">
     <value>\nGeneration and output of numbers to the console. Please wait...</value>
   </data>
-  <data name="InvalidNumberPrompt" xml:space="preserve">
-    <value>Invalid number.</value>
-  </data>
   <data name="LanguageNeutralPrompt" xml:space="preserve">
     <value>Not found language "{lang}". Setting to EN - English...\n</value>
   </data>

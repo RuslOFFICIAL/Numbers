@@ -144,9 +144,6 @@
   <data name="GenerationAndOutputPrompt" xml:space="preserve">
     <value>\nГенерація та вивід чисел у консоль. Будь ласка, зачекайте...</value>
   </data>
-  <data name="InvalidNumberPrompt" xml:space="preserve">
-    <value>Число не підходить.</value>
-  </data>
   <data name="LanguageNeutralPrompt" xml:space="preserve">
     <value>Мову "{lang}" не знайдено. Встановлюю EN — English...\n</value>
   </data>
