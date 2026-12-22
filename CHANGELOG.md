@@ -8,6 +8,7 @@ Each version's date is the date of its last commit.
 
 ### Changed
 - Desktop (Linux): enabled invariant globalization, with Spanish and Ukrainian number separators now set in `AppText.cs`.
+- Rewrote `README.md`.
 
 ### Fixed
 - Desktop (Linux): crash on startup when `libicu` is not installed.
