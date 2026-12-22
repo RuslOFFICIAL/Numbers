@@ -88,4 +88,4 @@ The `Compile/` folder is not covered by versioning.
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)
-- [License](LICENSE.md) (GPL-3.0-or-later)
+- [License](LICENSE.md)
