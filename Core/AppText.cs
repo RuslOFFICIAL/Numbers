@@ -21,11 +21,26 @@ public static class AppText
 		string? lang = input?.Trim().ToLowerInvariant();
 		if (lang is "en" or "es" or "uk")
 		{
-			Strings.Culture = new CultureInfo(lang);
+			Strings.Culture = CreateCulture(lang);
 			return true;
 		}
-		Strings.Culture = new CultureInfo("en"); // Neutral language is English.
+		Strings.Culture = CreateCulture("en"); // Neutral language is English.
 		return false;
+	}
+
+	// Without ICU every culture has English number formats, so set the separators here.
+	private static CultureInfo CreateCulture(string lang)
+	{
+		CultureInfo culture = new(lang);
+		(string group, string dec) = lang switch
+		{
+			"es" => (".", ","),
+			"uk" => ("\u00A0", ","),
+			_ => (",", ".")
+		};
+		culture.NumberFormat.NumberGroupSeparator = group;
+		culture.NumberFormat.NumberDecimalSeparator = dec;
+		return culture;
 	}
 
 	public static string GetVersion(Assembly app)

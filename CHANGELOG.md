@@ -6,6 +6,12 @@ Each version's date is the date of its last commit.
 
 ## [Unreleased]
 
+### Changed
+- Desktop (Linux): enabled invariant globalization, with Spanish and Ukrainian number separators now set in `AppText.cs`.
+
+### Fixed
+- Desktop (Linux): crash on startup when `libicu` is not installed.
+
 ## [7.0.1] - 2026-12-21
 
 ### Added

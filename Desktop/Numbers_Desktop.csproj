@@ -38,4 +38,10 @@
 		<ProjectReference Include="../Core/Numbers_Core.csproj" />
 	</ItemGroup>
 
+	<!-- Linux: run without the system ICU library ('libicu'). -->
+	<PropertyGroup Condition="$(RuntimeIdentifier.Contains('linux'))">
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+	</PropertyGroup>
+
 </Project>
