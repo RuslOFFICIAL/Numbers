@@ -31,13 +31,13 @@ Open an issue describing the problem you want to solve, your proposed solution, 
 
 1. Fork the repository and clone your fork:
 ```bash
-	git clone https://github.com/<your_username>/Numbers.git
-	cd Numbers
-	git remote add upstream https://github.com/RuslOFFICIAL/Numbers.git
+git clone https://github.com/<your_username>/Numbers.git
+cd Numbers
+git remote add upstream https://github.com/RuslOFFICIAL/Numbers.git
 ```
 2. Create a branch:
 ```bash
-	git checkout -b feature/short-description
+git checkout -b feature/short-description
 ```
 
 ## Making Changes
