@@ -24,7 +24,7 @@ public static class AppText
 			Strings.Culture = CreateCulture(lang);
 			return true;
 		}
-		Strings.Culture = CreateCulture("en"); // Neutral language is English.
+		Strings.Culture = CreateCulture("en");	// Neutral language is English.
 		return false;
 	}
 

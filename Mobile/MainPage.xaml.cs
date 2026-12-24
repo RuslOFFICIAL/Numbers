@@ -39,7 +39,7 @@ namespace Numbers_Mobile
 			get
 			{
 				var display = DeviceDisplay.Current.MainDisplayInfo;
-				const double charWidthDp = 14 * 0.6; // Label FontSize (Styles.xaml) * monospace advance.
+				const double charWidthDp = 14 * 0.6;	// Label FontSize (Styles.xaml) * monospace advance.
 				return Math.Max(1, (int)((display.Width / display.Density - 20) / charWidthDp) - 1);
 			}
 		}

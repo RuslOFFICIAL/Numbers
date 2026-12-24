@@ -8,7 +8,7 @@ public enum Method { Ascending = 1, Descending = 2 }
 
 public static class NumbersEngine
 {
-	public const int MaxNumber = 100_000_000; // Changing this value may affect the performance of the program!
+	public const int MaxNumber = 100_000_000;	// Changing this value may affect the performance of the program!
 	public const int DisplayLimit = 10_000;
 
 	public static (string Text, bool Truncated) BuildPreview(int n, Method method)
@@ -43,7 +43,7 @@ public static class NumbersEngine
 		try { await WriteCoreAsync(path, n, method, ct); }
 		catch
 		{
-			try { File.Delete(path); } catch { } // No half-written file left behind.
+			try { File.Delete(path); } catch { }	// No half-written file left behind.
 			throw;
 		}
 	}

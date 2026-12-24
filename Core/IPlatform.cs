@@ -14,7 +14,7 @@ public interface IPlatform
 
 	void Write(string text);
 	void WriteLine(string text = "");
-	void Prompt(string text); // Desktop: Write, Android: WriteLine.
+	void Prompt(string text);	// Desktop: Write, Android: WriteLine.
 
 	Task<SaveChoice> AskSaveAsync(SaveOffer offer);
 

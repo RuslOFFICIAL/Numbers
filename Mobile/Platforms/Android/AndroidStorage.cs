@@ -21,7 +21,7 @@ namespace Numbers_Mobile
 					AndroidUri.Parse($"package:{context.PackageName}"));
 				intent.AddFlags(ActivityFlags.NewTask);
 				context.StartActivity(intent);
-				return false; // The user grants it, then saves again.
+				return false;	// The user grants it, then saves again.
 			}
 
 			PermissionStatus status = await Permissions.CheckStatusAsync<Permissions.StorageWrite>();
