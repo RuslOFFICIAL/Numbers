@@ -375,7 +375,7 @@ namespace Numbers_Core.Resources
 		}
 
 		/// <summary>
-		///   Looks up a localized string similar to Version {version}.
+		///   Looks up a localized string similar to v{version}.
 		/// </summary>
 		public static string VersionPrompt
 		{

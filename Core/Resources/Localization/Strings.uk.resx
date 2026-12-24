@@ -181,7 +181,7 @@
     <value>Запис у файл...</value>
   </data>
   <data name="VersionPrompt" xml:space="preserve">
-    <value>Version {version}</value>
+    <value>v{version}</value>
   </data>
   <data name="WrongNumberPrompt" xml:space="preserve">
     <value>Число не підходить (повинно бути в діапазоні від 1 до {maxNumber:N0}). Спробуйте знову.</value>

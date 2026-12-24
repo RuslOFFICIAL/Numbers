@@ -181,7 +181,7 @@
     <value>File entry...</value>
   </data>
   <data name="VersionPrompt" xml:space="preserve">
-    <value>Version {version}</value>
+    <value>v{version}</value>
   </data>
   <data name="WrongNumberPrompt" xml:space="preserve">
     <value>The number is not suitable (must be in the range of 1 to {maxNumber:N0}). Try again.</value>

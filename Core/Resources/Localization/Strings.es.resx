@@ -181,7 +181,7 @@
     <value>Escribiendo en el archivo...</value>
   </data>
   <data name="VersionPrompt" xml:space="preserve">
-    <value>Version {version}</value>
+    <value>v{version}</value>
   </data>
   <data name="WrongNumberPrompt" xml:space="preserve">
     <value>El número no es válido (debe estar en el rango 1 a {maxNumber:N0}). Intente de nuevo.</value>
