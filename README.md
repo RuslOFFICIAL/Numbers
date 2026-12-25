@@ -87,6 +87,6 @@ The `Compile/` folder is not covered by versioning.
 ## More
 
 - [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security](SECURITY.md)
-- [License](LICENSE.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [License](LICENSE.md). By contributing, you agree that your contributions will be licensed under the project's [license](LICENSE.md).
