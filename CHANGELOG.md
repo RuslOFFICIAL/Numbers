@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 Each version's date is the date of its last commit.
 
-## [Unreleased]
+## [7.0.2] - 2026-12-26
 
 ### Added
 - `v` before version.
