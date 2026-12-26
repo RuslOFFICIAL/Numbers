@@ -130,7 +130,7 @@
     <value>Ingrese un número: </value>
   </data>
   <data name="EnterNumberPrompt" xml:space="preserve">
-    <value>Ingrese un número (debe estar en el rango 1 a {maxNumber:N0}): </value>
+    <value>\nIngrese un número (debe estar en el rango 1 a {maxNumber:N0}): </value>
   </data>
   <data name="FileDirectoryPrompt" xml:space="preserve">
     <value>El archivo se guardará en: "{targetDir}"</value>
@@ -181,13 +181,13 @@
     <value>Escribiendo en el archivo...</value>
   </data>
   <data name="VersionPrompt" xml:space="preserve">
-    <value>v{version}</value>
+    <value>Numbers v{version}\n</value>
   </data>
   <data name="WrongNumberPrompt" xml:space="preserve">
     <value>El número no es válido (debe estar en el rango 1 a {maxNumber:N0}). Intente de nuevo.</value>
   </data>
   <data name="InfoPrompt" xml:space="preserve">
-    <value>Escriba "exit" para salir.\n\n</value>
+    <value>Escriba "exit" para salir.\n</value>
   </data>
   <data name="ExitPrompt" xml:space="preserve">
     <value>\nSaliendo del programa...</value>

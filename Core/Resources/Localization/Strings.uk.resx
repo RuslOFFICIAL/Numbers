@@ -130,7 +130,7 @@
     <value>Введіть число: </value>
   </data>
   <data name="EnterNumberPrompt" xml:space="preserve">
-    <value>Введіть число (повинно бути в діапазоні від 1 до {maxNumber:N0}): </value>
+    <value>\nВведіть число (повинно бути в діапазоні від 1 до {maxNumber:N0}): </value>
   </data>
   <data name="FileDirectoryPrompt" xml:space="preserve">
     <value>Файл буде збережено в: "{targetDir}"</value>
@@ -181,13 +181,13 @@
     <value>Запис у файл...</value>
   </data>
   <data name="VersionPrompt" xml:space="preserve">
-    <value>v{version}</value>
+    <value>Numbers v{version}\n</value>
   </data>
   <data name="WrongNumberPrompt" xml:space="preserve">
     <value>Число не підходить (повинно бути в діапазоні від 1 до {maxNumber:N0}). Спробуйте знову.</value>
   </data>
   <data name="InfoPrompt" xml:space="preserve">
-    <value>Введіть "exit", щоб вийти.\n\n</value>
+    <value>Введіть "exit", щоб вийти.\n</value>
   </data>
   <data name="ExitPrompt" xml:space="preserve">
     <value>\nВихід з програми...</value>
