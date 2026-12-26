@@ -2,6 +2,8 @@
 
 All notable changes to **Numbers** are listed here, newest first.
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project follows [Semantic Versioning](https://semver.org/).
+
 Each version's date is the date of its last commit.
 
 ## [Unreleased]
