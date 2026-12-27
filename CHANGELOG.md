@@ -8,6 +8,8 @@ Each version's date is the date of its last commit.
 
 ## [Unreleased]
 
+## [7.0.3] - 2026-12-27
+
 ### Changed
 - Cosmetic strings changes.
 
