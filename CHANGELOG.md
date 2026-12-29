@@ -13,6 +13,13 @@ Each version's date is the date of its last commit.
 ### Changed
 - Desktop (Linux): files are now saved to `~/.local/share/R&C/Numbers` (or `$XDG_DATA_HOME/R&C/Numbers`).
 - Mobile: files are now saved to `Documents/R&C/Numbers`.
+- Result filenames now include milliseconds.
+- Updated save locations and Android storage access details in `README.md`.
+
+### Fixed
+- An interrupted save no longer leaves an unfinished file that looks complete; data is written to a `.part` file first.
+- Desktop: Ctrl+C during a save now cancels it and removes the unfinished file.
+- Build: a failed build no longer deletes the previous release files.
 
 ### Security
 - Desktop (Linux): no longer saves to shared `/tmp`, where other users could plant symlinks.
