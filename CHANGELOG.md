@@ -8,6 +8,19 @@ Each version's date is the date of its last commit.
 
 ## [Unreleased]
 
+## [7.1.0] - 2026-12-29
+
+### Changed
+- Desktop (Linux): files are now saved to `~/.local/share/R&C/Numbers` (or `$XDG_DATA_HOME/R&C/Numbers`).
+- Mobile: files are now saved to `Documents/R&C/Numbers`.
+
+### Security
+- Desktop (Linux): no longer saves to shared `/tmp`, where other users could plant symlinks.
+- Saving no longer overwrites or follows an existing file or link.
+- Mobile: removed "All files access" and storage read permissions; disabled app data backup.
+- Build: Android signing passwords are no longer passed on the command line.
+- Added keystore files to `.gitignore`.
+
 ## [7.0.3] - 2026-12-27
 
 ### Changed

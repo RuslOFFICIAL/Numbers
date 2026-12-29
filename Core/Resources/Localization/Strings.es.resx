@@ -202,7 +202,7 @@
     <value>¿Guardar archivo?</value>
   </data>
   <data name="ErrorAccessPrompt" xml:space="preserve">
-    <value>Intente darle permiso a Numbers para acceder a todos los archivos.</value>
+    <value>Compruebe que Numbers tenga permiso para escribir en el almacenamiento.</value>
   </data>
   <data name="ErrorPermissionPrompt" xml:space="preserve">
     <value>Error: Se denegó el permiso para escribir en el almacenamiento.</value>

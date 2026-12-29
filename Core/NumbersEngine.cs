@@ -40,7 +40,20 @@ public static class NumbersEngine
 
 	public static async Task WriteFileAsync(string path, int n, Method method, CancellationToken ct = default)
 	{
-		try { await WriteCoreAsync(path, n, method, ct); }
+		// 'CreateNew' never opens an existing file or link. Opened before "try", so a failure here deletes nothing.
+		FileStream fs = new(path, new FileStreamOptions
+		{
+			Mode = FileMode.CreateNew,
+			Access = FileAccess.Write,
+			Share = FileShare.None,
+			BufferSize = 4096,
+			Options = FileOptions.Asynchronous
+		});
+
+		try
+		{
+			await using (fs) await WriteCoreAsync(fs, n, method, ct);
+		}
 		catch
 		{
 			try { File.Delete(path); } catch { }	// No half-written file left behind.
@@ -48,19 +61,11 @@ public static class NumbersEngine
 		}
 	}
 
-	private static async Task WriteCoreAsync(string path, int n, Method method, CancellationToken ct)
+	private static async Task WriteCoreAsync(FileStream fs, int n, Method method, CancellationToken ct)
 	{
 		const int margin = 32;
-		FileStreamOptions options = new()
-		{
-			Mode = FileMode.Create,
-			Access = FileAccess.Write,
-			Share = FileShare.None,
-			BufferSize = 4096,
-			Options = FileOptions.Asynchronous
-		};
-		await using FileStream fs = new(path, options);
 		byte[] buf = ArrayPool<byte>.Shared.Rent(1 << 20);
+
 		try
 		{
 			int pos = 0;

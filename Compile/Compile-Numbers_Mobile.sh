@@ -51,11 +51,12 @@ cd "${SourceDirectory}"
 
 # Run the publish command.
 echo "Compiling Android APK..."
+export AndroidKeypass AndroidStorepass
 dotnet publish -f net10.0-android -c Release -p:AndroidPackageFormat=apk \
 	-p:AndroidSigningKeyStore="${AndroidKeystorePath}" \
 	-p:AndroidSigningKeyAlias="${AndroidKeyAlias}" \
-	-p:AndroidSigningKeyPass="${AndroidKeypass}" \
-	-p:AndroidSigningStorePass="${AndroidStorepass}"
+	-p:AndroidSigningKeyPass=env:AndroidKeypass \
+	-p:AndroidSigningStorePass=env:AndroidStorepass
 echo -e "\nBuild complete."
 
 # Copy.

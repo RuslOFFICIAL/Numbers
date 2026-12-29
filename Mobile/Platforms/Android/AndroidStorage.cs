@@ -1,28 +1,14 @@
-using Android.Content;
-using Android.Provider;
-using AndroidUri = Android.Net.Uri;
-
 namespace Numbers_Mobile
 {
 	internal static class AndroidStorage
 	{
 		public static string SaveDirectory =>
-			Path.Combine(Android.OS.Environment.ExternalStorageDirectory!.AbsolutePath, "R&C", "Numbers");
+			Path.Combine(Android.OS.Environment.GetExternalStoragePublicDirectory(Android.OS.Environment.DirectoryDocuments)!.AbsolutePath, "R&C", "Numbers");
 
 		public static async Task<bool> EnsureAccessAsync()
 		{
-			if (OperatingSystem.IsAndroidVersionAtLeast(30))
-			{
-				// Android 11+: "All files access" is granted in Settings, not via a runtime dialog.
-				if (Android.OS.Environment.IsExternalStorageManager) return true;
-
-				Context context = (Context?)Platform.CurrentActivity ?? Android.App.Application.Context;
-				Intent intent = new(Settings.ActionManageAppAllFilesAccessPermission,
-					AndroidUri.Parse($"package:{context.PackageName}"));
-				intent.AddFlags(ActivityFlags.NewTask);
-				context.StartActivity(intent);
-				return false;	// The user grants it, then saves again.
-			}
+			// Android 11+: an app can create its own files in Documents without any permission.
+			if (OperatingSystem.IsAndroidVersionAtLeast(30)) return true;
 
 			PermissionStatus status = await Permissions.CheckStatusAsync<Permissions.StorageWrite>();
 			if (status != PermissionStatus.Granted)

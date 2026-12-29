@@ -202,7 +202,7 @@
     <value>Зберегти файл?</value>
   </data>
   <data name="ErrorAccessPrompt" xml:space="preserve">
-    <value>Спробуйте надати програмі Numbers дозвіл на доступ до усіх файлів.</value>
+    <value>Перевірте, чи має Numbers дозвіл на запис у накопичувач.</value>
   </data>
   <data name="ErrorPermissionPrompt" xml:space="preserve">
     <value>Помилка: відмовлено в доступі до запису на накопичувач.</value>

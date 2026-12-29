@@ -8,7 +8,10 @@ internal sealed class ConsolePlatform : IPlatform
 {
 	public Assembly AppAssembly => typeof(ConsolePlatform).Assembly;
 	public string FilePrefix => "Numbers-Desktop";
-	public string SaveDirectory => Path.Combine(Path.GetTempPath(), "R&C", "Numbers");
+	public string SaveDirectory => Path.Combine(OperatingSystem.IsWindows()
+		? Path.GetTempPath()
+		: Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify),
+		"R&C", "Numbers");
 
 	public int SeparatorWidth
 	{

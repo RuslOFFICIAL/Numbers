@@ -4,6 +4,8 @@ Releases/
 # Files.
 *.lnk
 *.conf
+*.keystore
+*.jks
 tempCodeRunnerFile.*
 
 !.example
