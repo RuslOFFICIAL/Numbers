@@ -41,7 +41,7 @@ shopt -s nullglob
 
 # Removing old APK files.
 echo "Deleting old APK files..."
-for f in "${DestinationDirectory}"/Numbers_*_Mobile-Android.apk "${FileDirectoryAndroid}"/*.apk; do
+for f in "${FileDirectoryAndroid}"/*.apk; do
 	echo "Removing file: \"$(basename "${f}")\"..."
 	rm -f "${f}"
 done
@@ -67,6 +67,7 @@ PlatformString="Mobile-Android"
 
 apks=("${FileDirectoryAndroid}"/*-Signed.apk)
 (( ${#apks[@]} )) || { echo "Error: signed APK not found!"; exit 1; }
+rm -f "${DestinationDirectory}"/Numbers_*_Mobile-Android.apk
 cp "${apks[0]}" "${DestinationDirectory}/Numbers_${AppVersion}_${PlatformString}.apk"
 echo "Copied."
 

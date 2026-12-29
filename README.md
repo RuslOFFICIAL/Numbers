@@ -26,8 +26,8 @@ Enter `exit` to quit.
 Files are saved to:
 
 - **Windows:** `%TEMP%\R&C\Numbers`
-- **Linux:** `/tmp/R&C/Numbers` (or `$TMPDIR/R&C/Numbers` if `TMPDIR` is set)
-- **Android:** `R&C/Numbers` in internal storage (usually `/storage/emulated/0/R&C/Numbers`)
+- **Linux:** `~/.local/share/R&C/Numbers` (or `$XDG_DATA_HOME/R&C/Numbers`)
+- **Android:** `Documents/R&C/Numbers` in internal storage
 
 ## Running
 
@@ -45,7 +45,7 @@ If it reports a missing ICU package, install `libicu` (`icu-libs` on some distri
 On Debian and Ubuntu the package name includes a version, for example `libicu74`.
 Builds from the current source do not need it.
 
-**Android:** install the `.apk`. Saving files requires storage access ("All files access" on Android 11 and newer).
+**Android:** install the `.apk`. Android 10 and older ask for storage permission when saving; Android 11 and newer need none.
 
 ## Building
 

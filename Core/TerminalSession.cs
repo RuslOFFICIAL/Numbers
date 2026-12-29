@@ -14,6 +14,16 @@ public sealed class TerminalSession(IPlatform p)
 	public bool IsBusy { get; private set; }
 	public bool IsExited { get; private set; }
 
+	private CancellationTokenSource? _saveCts;
+
+	// True if a save was running and is now being cancelled.
+	public bool CancelSave()
+	{
+		CancellationTokenSource? cts = _saveCts;
+		cts?.Cancel();
+		return cts is not null;
+	}
+
 	public void Start()
 	{
 		p.WriteLine(T(Strings.VersionPrompt, ("{version}", GetVersion(p.AppAssembly))));
@@ -95,7 +105,7 @@ public sealed class TerminalSession(IPlatform p)
 	private async Task OfferSaveAsync(int n)
 	{
 		CultureInfo c = Culture;
-		string stamp = DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss", CultureInfo.InvariantCulture);
+		string stamp = DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss-fff", CultureInfo.InvariantCulture);
 		string dir = p.SaveDirectory;
 		string file = $"{p.FilePrefix}_Result_{n}-{_method}_{stamp}.txt";
 		string path = Path.Combine(dir, file);
@@ -129,14 +139,21 @@ public sealed class TerminalSession(IPlatform p)
 				p.Write(Strings.CreatingDirectorySuccessPrompt);
 			}
 			p.WriteLine(Strings.SaveFileProcessPrompt);
-			await Task.Run(() => NumbersEngine.WriteFileAsync(path, n, _method));
+			_saveCts = new CancellationTokenSource();
+			CancellationToken ct = _saveCts.Token;
+			await Task.Run(() => NumbersEngine.WriteFileAsync(path, n, _method, ct));
 			p.WriteLine(T(Strings.FilePathPrompt, ("{filePath}", path)));
+		}
+		catch (OperationCanceledException)
+		{
+			p.WriteLine(Strings.SaveFileCancelledPrompt);
 		}
 		catch (Exception ex)
 		{
 			p.WriteLine(T(Strings.CreatingDirectoryErrorPrompt, ("{ex.Message}", ex.Message)));
 			if (ex is UnauthorizedAccessException) p.WriteLine(Strings.ErrorAccessPrompt);
 		}
+		finally { _saveCts = null; }
 	}
 
 	private void PromptLanguage()

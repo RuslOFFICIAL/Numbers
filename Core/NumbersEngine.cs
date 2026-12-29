@@ -40,8 +40,11 @@ public static class NumbersEngine
 
 	public static async Task WriteFileAsync(string path, int n, Method method, CancellationToken ct = default)
 	{
+		// Write under a temporary name, so an unfinished file never looks like a result.
+		string temp = path + ".part";
+
 		// 'CreateNew' never opens an existing file or link. Opened before "try", so a failure here deletes nothing.
-		FileStream fs = new(path, new FileStreamOptions
+		FileStream fs = new(temp, new FileStreamOptions
 		{
 			Mode = FileMode.CreateNew,
 			Access = FileAccess.Write,
@@ -53,10 +56,11 @@ public static class NumbersEngine
 		try
 		{
 			await using (fs) await WriteCoreAsync(fs, n, method, ct);
+			File.Move(temp, path);	// Does not overwrite an existing file.
 		}
 		catch
 		{
-			try { File.Delete(path); } catch { }	// No half-written file left behind.
+			try { File.Delete(temp); } catch { }
 			throw;
 		}
 	}

@@ -9,6 +9,7 @@ const string menuASCII = " _______                      ___.                    
 Console.WriteLine(menuASCII);
 
 TerminalSession session = new(new ConsolePlatform());
+Console.CancelKeyPress += (_, e) => e.Cancel = session.CancelSave();
 session.Start();
 while (!session.IsExited)
 {
