@@ -8,6 +8,9 @@ Each version's date is the date of its last commit.
 
 ## [Unreleased]
 
+### Security
+- Restricted reading configuration files to only needed variables.
+
 ## [7.1.0] - 2026-12-29
 
 ### Changed

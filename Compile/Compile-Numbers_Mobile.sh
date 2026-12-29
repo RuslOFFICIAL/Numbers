@@ -3,9 +3,10 @@
 cd "$(dirname "${0}")" || exit
 set -euo pipefail
 
-# Reads KEY="value" lines (comments with #) into shell variables WITHOUT executing them.
-# Everything after the first "=" is the value, so passwords may contain "=", "$", spaces, etc.
+# Read config.
 read_conf() {
+	local conf_file="$1"
+	local allow_regex="${2:-}"
 	local line key value
 	while IFS= read -r line || [[ -n "${line}" ]]; do
 		line="${line%$'\r'}"
@@ -13,22 +14,25 @@ read_conf() {
 		key="${line%%=*}"; value="${line#*=}"
 		key="${key//[[:space:]]/}"
 		[[ "${key}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+		if [[ -n "${allow_regex}" && ! "${key}" =~ ${allow_regex} ]]; then
+			continue
+		fi
 		if [[ "${value}" =~ ^\"(.*)\"$ ]]; then value="${BASH_REMATCH[1]}"; fi
 		printf -v "${key}" '%s' "${value}"
-	done < "${1}"
+	done < "${conf_file}"
 }
 
 # .conf files.
 ConfigPath="${PWD}/Mobile-Signature_Info.conf"
 if [[ ! -f "${ConfigPath}" ]]; then
 	echo "Error: Mobile-Signature_Info.conf not found!"
-	echo "Check if there is that file or follow the instruction in Mobile-Signature_Info.conf.example!"
+	echo "Check if there is that file or follow the instruction in 'Mobile-Signature_Info.conf.example'!"
 	exit 1
 fi
-read_conf "${ConfigPath}"
+read_conf "${ConfigPath}" '^(AndroidSignatureInfoPath|AndroidKeystorePath)$'
 [[ -f "${AndroidSignatureInfoPath:-}" ]] || { echo "Error: AndroidSignatureInfoPath file not found!"; exit 1; }
 [[ -f "${AndroidKeystorePath:-}" ]] || { echo "Error: AndroidKeystorePath file not found!"; exit 1; }
-read_conf "${AndroidSignatureInfoPath}"
+read_conf "${AndroidSignatureInfoPath}" '^(AndroidKeystorePath|AndroidKeyAlias|AndroidKeypass|AndroidStorepass)$'
 
 # Variables.
 SourceDirectory="${PWD}/../Mobile"
